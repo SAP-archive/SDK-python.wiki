@@ -34,7 +34,7 @@ response = client.text_request(YOUR_TEXT)
 
 intent = response.intent()
 
-if intent.slug == 'greetings' && intent.confidence > 0.7:
+if intent.slug == 'greetings' and intent.confidence > 0.7:
   # Do your code
 ```
 
