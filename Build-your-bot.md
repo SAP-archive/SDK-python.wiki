@@ -67,7 +67,7 @@ action = response.action
 actions = response.next_actions
 
 # If the action is done...
-if action && action.done:
+if action and action.done:
   # ...make a call to a weather API
 ```
 
