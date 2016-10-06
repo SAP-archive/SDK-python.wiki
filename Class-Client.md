@@ -98,7 +98,7 @@ response = client.file_request(open(YOUR_FILE, 'rb'))
 # Do your code
 ```
 
-```javascript
+```python
 # With optional parameters
 
 response = client.file_request(open(YOUR_FILE, 'rb'), token=YOUR_TOKEN, language=YOUR_LANGUAGE)
