@@ -9,14 +9,14 @@ Each of the following methods corresponds to a Intent attribute
 | slug        | String: the slug of the intent                                |
 | confidence  | Float: the detection score between 0 and 1 excluded           |
 
-```ruby
+```python
 # With the text_converse method
 response = client.text_converse(YOUR_TEXT)
 
 # Get the first intent
 intent = response.intent()
 
-puts intent.slug
+print(intent.slug)
 
 # With the text_request method
 response = client.text_request(YOUR_TEXT)
@@ -24,7 +24,7 @@ response = client.text_request(YOUR_TEXT)
 # Get the first intent
 intent = response.intent()
 
-puts intent.confidence
+print(intent.confidence)
 
 # With the fileRequest method
 response = client.file_request(YOUR_FILE)
@@ -32,5 +32,5 @@ response = client.file_request(YOUR_FILE)
 # Get the last intent
 intent = response.intents[-1]
 
-puts intent.slug
+print(intent.slug)
 ```
