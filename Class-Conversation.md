@@ -75,7 +75,7 @@ reply_joined_by_newline = response.joined_replies("\n")
 
 If there is no key parameter provided, the entire memory is returned
 
-```javascript
+```python
 response = client.text_converse(YOUR_TEXT)
 
 city = response.get_memory('city')
