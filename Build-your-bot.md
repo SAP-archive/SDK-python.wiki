@@ -19,7 +19,8 @@ You can then interact with it using the text\_converse method, as follows:
 ```python
 response = client.text_converse(YOUR_TEXT)
 reply = response.reply()
-puts reply
+
+print(reply)
 
 # Do your code
 ```
