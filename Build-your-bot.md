@@ -9,7 +9,7 @@ Start by instantiating a [Client](https://github.com/RecastAI/SDK-Python/wiki/Cl
 ```python
 import recastai
 
-client = recastai.Client(YOUR_TEXT, YOUR_LANGUAGE)
+client = recastai.Client(YOUR_TOKEN, YOUR_LANGUAGE)
 ```
 
 ## Converse
