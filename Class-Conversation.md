@@ -80,7 +80,7 @@ response = client.text_converse(YOUR_TEXT)
 
 city = response.get_memory('city')
 
-if city.value == 'Paris':
+if city.raw == 'Paris':
   # Do your code
 ```
 
