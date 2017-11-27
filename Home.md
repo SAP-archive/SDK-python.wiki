@@ -5,9 +5,9 @@ Recast.AI official SDK in Python
 ## Synospis
 
 This module is a wrapper around the [Recast.AI](https://recast.ai) API, and allows you to:
-* [Analyse your text](https://github.com/RecastAI/SDK-Python/wiki/01---Analyse-text)
-* [Manage a conversation](https://github.com/RecastAI/SDK-Python/wiki/02---Manage-conversation)
-* [Receive and send messages](https://github.com/RecastAI/SDK-Python/wiki/03---Receive-and-send-messages)
+* [Analyse your text](https://github.com/RecastAI/SDK-python/wiki/01-Analyse-Text)
+* [Manage a conversation](https://github.com/RecastAI/SDK-Python/wiki/02-Manage-conversation)
+* [Receive and send messages](https://github.com/RecastAI/SDK-Python/wiki/03-Receive-and-send-messages)
 
 ## Installation
 
