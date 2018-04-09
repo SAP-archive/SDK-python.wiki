@@ -41,7 +41,7 @@ def bot(request):
   type = message.type
 
   # Add a reply, and send it
-  replies = [{type: 'text', content: 'Hello, world'}]
+  replies = [{ 'type': 'text', 'content': 'Hello, world' }]
 
   connect.send_message(replies, message.conversation_id)
 
