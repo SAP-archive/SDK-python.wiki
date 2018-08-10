@@ -36,7 +36,7 @@ locations = response.all('location')
 # Do your code
 ```
 
-### Audio analysis
+### [DEPRECATED] Audio analysis
 
 Use the *analyse_file* method of the client, and after a call to our API, we return you a **Response** object containing the enriched entities extracted from your speech, the intents detected and some other useful information.
 
