@@ -1,32 +1,32 @@
-You can use the [Bot Connector](https://man.recast.ai) API to connect your bot to multiple channels, such as **Messenger**, **Slack** or **Kik**.
+You can use the [Bot Connector](https://cai.tools.sap/docs/api-reference) API to connect your bot to multiple channels, such as **Messenger**, **Slack** or **Kik**.
 
-Once you've connected your bot to channels on the [platform](https://recast.ai), you can use this SDK to receive and send messages.
+Once you've connected your bot to channels on the [platform](https://cai.tools.sap), you can use this SDK to receive and send messages.
 
 ## Usage
 
 Start by instantiating either a **Client** or a **Connect** object, as shown below:
 
 ```python
-import recastai
+import sapcai
 
-client = new recastai.Client('YOUR_TOKEN')
+client = new sapcai.Client('YOUR_TOKEN')
 connect = client.connect
 
 # ...is the same as...
 
-connect = recastai.Connect('YOUR_TOKEN')
+connect = sapcai.Connect('YOUR_TOKEN')
 ```
 
 ### Connect
 
 You can now connect your bot, access all incoming messages and send replies accordingly.
 
-You can find more details on the message format your bot can send [here](https://github.com/RecastAI/SDK-Ruby/wiki/04---Message-payload).
+You can find more details on the message format your bot can send [here](https://github.com/SAPConversationalAI/SDK-Ruby/wiki/04---Message-payload).
 
 ##### Sinatra
 
 ```python
-from recastai import Connect
+from sapcai import Connect
 from flask import Flask, request, jsonify
 
 connect = Connect('YOUR_TOKEN')
@@ -55,16 +55,16 @@ def root():
 app.run()
 ```
 
-### Connect with [Recast.AI](https://recast.ai)
+### Connect with [SAP Conversational AI](https://cai.tools.sap)
 
-This is a small example using both the **Connect** and the **Request** APIs to receive messages from a channel, send the content to [Recast.AI](https://recast.ai) to get back the bot reply, and send it back to the channel.
+This is a small example using both the **Connect** and the **Request** APIs to receive messages from a channel, send the content to [SAP Conversational AI](https://cai.tools.sap) to get back the bot reply, and send it back to the channel.
 
 ```python
-import recastai
+import sapcai
 
 from flask import Flask, request, jsonify
 
-client = recastai.Client('YOUR_TOKEN')
+client = sapcai.Client('YOUR_TOKEN')
 
 def bot(request):
 	message = client.connect.parse_message(request)
@@ -80,7 +80,7 @@ def bot(request):
 
   # If it's a text message...
   if type == 'text':
-    # ...make a request to Recast.AI to get the bot reply...
+    # ...make a request to SAP Conversational AI to get the bot reply...
     response = client.request.converse_text(content, conversation_token)
 
     # ...extract the reply...
