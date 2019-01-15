@@ -1,7 +1,7 @@
                                                                                                                                                           
-You can use the [Recast.AI](https://recast.ai) API to bring your bot to life !
+You can use the [SAP Conversational AI](https://cai.tools.sap) API to bring your bot to life !
 
-Once you have created your bot on the [platform](https://recast.ai) and built your conversation flow in the **Build** tab of your bot's page, you can use this SDK to make it interact with the world.
+Once you have created your bot on the [platform](https://cai.tools.sap) and built your conversation flow in the **Build** tab of your bot's page, you can use this SDK to make it interact with the world.
 
 You can jump at the end of this page if you're looking for more detail on the **Conversation** returned by a call to the *converse_text* method.
 
@@ -10,14 +10,14 @@ You can jump at the end of this page if you're looking for more detail on the **
 Start by instantiating either a **Client** or a **Request** object, as shown below:
 
 ```python
-import recastai
+import sapcai
 
-client = recastai.Client('YOUR_TOKEN')
+client = sapcai.Client('YOUR_TOKEN')
 request = client.request
 
 # ...is the same as...
 
-request = recastai.Request('YOUR_TOKEN')
+request = sapcai.Request('YOUR_TOKEN')
 ```
 ## Dialog
 
@@ -105,7 +105,7 @@ The message object contains the following attributes:
 | type                | String: the type of the message                     |
 | content             | String|Object: the content of the message             |
 
-For more information about message types and formats, see [Bot Connector doc](https://recast.ai/docs/structured-messages).
+For more information about message types and formats, see [Bot Connector doc](https://cai.tools.sap/docs/structured-messages).
 
 ##### NLP attributes
 
@@ -119,7 +119,7 @@ The NPL object contains the following attributes:
 | act         | String: the act of the processed sentence           |
 | type        | String: the type of the processed sentence          |
 | sentiment   | String: the sentiment of the processed sentence     |
-| entities    | Object[Key: String (Entity Name), Value: [Entity](https://github.com/RecastAI/SDK-Python/wiki/Class-Entity)]: the array of entities                |
+| entities    | Object[Key: String (Entity Name), Value: [Entity](https://github.com/SAPConversationalAI/SDK-Python/wiki/Class-Entity)]: the array of entities                |
 | processing_language    | String: the language used to process the input                   |
 | language    | String: the language of the input                   |
 | version     | String: the version of the json                     |
@@ -145,7 +145,7 @@ print(reply)
 
 Each time you want to start a new conversation, just call *converse_text* without the optional conversation\_token parameter. In the response, you'll receive a new conversation\_token, corresponding to a fresh new conversation.
 
-##### Note that you can also pass your own conversationToken. It can be useful if you use a channel that already provides you unique conversation ids. Check [this section](https://github.com/RecastAI/SDK-Python/wiki/03--Receive-and-send-messages) to see how to get the conversation ids from channels.
+##### Note that you can also pass your own conversationToken. It can be useful if you use a channel that already provides you unique conversation ids. Check [this section](https://github.com/SAPConversationalAI/SDK-Python/wiki/03--Receive-and-send-messages) to see how to get the conversation ids from channels.
 
 ```python
 my_conversation_token = None
@@ -204,7 +204,7 @@ You can use the [Connect API]() of this SDK to connect your bot to channels like
 
 You can find more information [here]().
 
-# Conversation
+## Conversation
 
 An instance of Conversation is generated after a call to the *converse_text* method.
 
@@ -363,4 +363,65 @@ response = request.converse_text('YOUR_TEXT')
 
 # Reset the conversation
 response.reset_conversation()
+```
+
+## Conversation management
+
+The build client provides several methods to manage you conversations. This API requires the bot version that should be targeted. If versioning is not enabled in the bot, `v1` should be passed. Otherwise, see our [versioning documentation](https://cai.tools.sap/docs/concepts/versioning) for more information.
+
+#### get_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+
+This method returns a Conversation object.
+
+Usage:
+```python
+response = request.get_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID")
+
+# Do your code
+```
+
+#### update_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+| opts                | Dict: the conversation attributes                         |
+
+The `opts` dict can contain the following keys:
+- memory
+- skill\_occurences
+- language
+
+This method returns a Conversation object.
+
+Usage:
+```python
+response = request.update_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID", { "language": "en"})
+
+# Do your code
+```
+
+#### delete_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+
+This method returns true if the conversation is properly deleted.
+
+Usage:
+```python
+response = request.delete_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID")
+
+# Do your code
 ```
